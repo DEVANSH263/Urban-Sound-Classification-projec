@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Recognition System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎵 Sound Recognition System</h1>
+            <p>Powered by Fuzzy Logic & Genetic Algorithm</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Tabs Navigation -->
+            <div class="tabs-navigation">
+                <button class="tab-btn active" data-tab="predict">🎤 Predict</button>
+                <button class="tab-btn" data-tab="train">🧬 Train Model</button>
+                <button class="tab-btn" data-tab="logs">📊 Logs</button>
+            </div>
+
+            <!-- Predict Tab -->
+            <section id="predict-tab" class="tab-content active">
+                <div class="card">
+                    <h2>Sound Classification</h2>
+                    
+                    <!-- Audio Input -->
+                    <div class="audio-input-section">
+                        <h3>Upload or Record Audio</h3>
+                        
+                        <!-- File Upload -->
+                        <div class="upload-area">
+                            <input type="file" id="audioFile" accept=".wav,.mp3" />
+                            <label for="audioFile" class="upload-label">
+                                <span class="upload-icon">📁</span>
+                                <span class="upload-text">Click to upload .wav or .mp3</span>
+                                <span class="upload-subtext">or drag and drop</span>
+                            </label>
+                        </div>
+                        
+                        <!-- Microphone Recording -->
+                        <div class="microphone-section">
+                            <h4>Or Record from Microphone</h4>
+                            <button id="recordBtn" class="btn btn-primary">🎙️ Start Recording</button>
+                            <button id="stopBtn" class="btn btn-secondary" disabled>⏹️ Stop Recording</button>
+                            <button id="playBtn" class="btn btn-secondary" disabled>▶️ Play Recording</button>
+                        </div>
+                        
+                        <!-- Selected File Info -->
+                        <div id="fileInfo" class="file-info" style="display: none;">
+                            <p>Selected: <strong id="fileName"></strong></p>
+                        </div>
+                    </div>
+
+                    <!-- Classify Button -->
+                    <button id="classifyBtn" class="btn btn-large btn-success">🔍 Predict Sound</button>
+
+                    <!-- Loading Indicator -->
+                    <div id="loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Processing audio...</p>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div id="resultsSection" class="results-section" style="display: none;">
+                        <h3>Classification Results</h3>
+                        
+                        <!-- Predicted Sound -->
+                        <div class="result-item">
+                            <h4>Predicted Sound</h4>
+                            <div class="predicted-label" id="predictedLabel">-</div>
+                            <div class="confidence-gauge">
+                                <div class="gauge-fill" id="confidenceGauge"></div>
+                                <p class="confidence-text" id="confidenceText">0%</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature Values -->
+                        <div class="result-item">
+                            <h4>Extracted Features</h4>
+                            <div class="features-grid">
+                                <div class="feature-card">
+                                    <span class="feature-name">Pitch</span>
+                                    <span class="feature-value" id="featurePitch">-</span>
+                                </div>
+                                <div class="feature-card">
+                                    <span class="feature-name">Energy</span>
+                                    <span class="feature-value" id="featureEnergy">-</span>
+                                </div>
+                                <div class="feature-card">
+                                    <span class="feature-name">Noisiness</span>
+                                    <span class="feature-value" id="featureNoisiness">-</span>
+                                </div>
+                                <div class="feature-card">
+                                    <span class="feature-name">Spectral</span>
+                                    <span class="feature-value" id="featureSpectral">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Class Confidences -->
+                        <div class="result-item">
+                            <h4>Confidence for Each Sound Class</h4>
+                            <div id="classConfidencesContainer" class="confidence-list">
+                                <!-- Filled by JavaScript -->
+                            </div>
+                        </div>
+
+                        <!-- Timestamp -->
+                        <p class="timestamp" id="predictionTimestamp"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Train Tab -->
+            <section id="train-tab" class="tab-content">
+                <div class="card">
+                    <h2>Train Fuzzy Logic Model with Genetic Algorithm</h2>
+                    
+                    <p class="section-description">
+                        Upload a CSV file with training samples to optimize the fuzzy logic membership functions.
+                        Format: pitch, energy, noisiness, spectral_feature, true_label
+                    </p>
+
+                    <!-- Training Data Upload -->
+                    <div class="upload-area">
+                        <input type="file" id="trainingFile" accept=".csv" />
+                        <label for="trainingFile" class="upload-label">
+                            <span class="upload-icon">📊</span>
+                            <span class="upload-text">Click to upload training CSV</span>
+                        </label>
+                    </div>
+
+                    <!-- Training Parameters -->
+                    <div class="training-params">
+                        <div class="param-group">
+                            <label for="populationSize">Population Size:</label>
+                            <input type="number" id="populationSize" min="10" max="100" value="20">
+                        </div>
+                        <div class="param-group">
+                            <label for="generations">Generations:</label>
+                            <input type="number" id="generations" min="10" max="200" value="50">
+                        </div>
+                        <div class="param-group">
+                            <label for="mutationRate">Mutation Rate:</label>
+                            <input type="number" id="mutationRate" min="0.01" max="1" step="0.05" value="0.15">
+                        </div>
+                    </div>
+
+                    <!-- Train Button -->
+                    <button id="trainBtn" class="btn btn-large btn-success">🧬 Start GA Training</button>
+
+                    <!-- Training Loading -->
+                    <div id="trainingLoading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Training in progress...</p>
+                    </div>
+
+                    <!-- Training Results -->
+                    <div id="trainingResults" style="display: none;">
+                        <h3>Training Results</h3>
+                        <div class="result-item">
+                            <p>Best Fitness: <strong id="bestFitness">-</strong>%</p>
+                            <p>Generations: <strong id="generationsCompleted">-</strong></p>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="fitnessChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Logs Tab -->
+            <section id="logs-tab" class="tab-content">
+                <div class="card">
+                    <h2>Prediction Logs</h2>
+                    
+                    <div class="logs-controls">
+                        <button id="refreshLogsBtn" class="btn btn-secondary">🔄 Refresh</button>
+                        <button id="clearLogsBtn" class="btn btn-danger">🗑️ Clear Logs</button>
+                    </div>
+
+                    <table id="logsTable" class="logs-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Predicted Sound</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3">No predictions yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Error Alert -->
+        <div id="errorAlert" class="alert alert-error" style="display: none;">
+            <span id="errorMessage"></span>
+            <button class="alert-close">&times;</button>
+        </div>
+
+        <!-- Success Alert -->
+        <div id="successAlert" class="alert alert-success" style="display: none;">
+            <span id="successMessage"></span>
+            <button class="alert-close">&times;</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
