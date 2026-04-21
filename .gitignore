@@ -26,8 +26,5 @@ Thumbs.db
 
 # Project specific
 uploads/
-*.csv
 models/trained_params.json
 UrbanSound8K/
-fold_data/
-data/
